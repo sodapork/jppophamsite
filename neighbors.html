@@ -47,12 +47,15 @@
 <button type="button" class="btn" data-filter="Fungi" aria-pressed="false">Fungi</button>
 </div>
 
-<!-- NEW ENTRIES: copy a whole <article class="card"> block, bump the number, and add a matching row to the index table below. -->
+<!-- NEW ENTRIES: copy a whole <article class="card"> block, bump the number, and add a matching row to the index table below.
+     MORE PHOTOS OF THE SAME FIND: add another <img> line inside that card's <div class="slides">. The first one shows first; arrows appear once there are two or more. -->
 <div class="cards">
 
 <article class="card" data-type="Animals">
 <div class="card-top"><span>No. 001</span><span class="type" style="background:#8a1c1c">Animals</span></div>
+<div class="slides">
 <img src="/img/box-turtle.jpg" alt="Eastern box turtle in leaf litter" loading="lazy" width="1600" height="1068">
+</div>
 <div class="card-body">
 <h3>Eastern Box Turtle</h3>
 <p class="sci">Terrapene carolina</p>
@@ -63,7 +66,9 @@
 
 <article class="card" data-type="Insects">
 <div class="card-top"><span>No. 002</span><span class="type" style="background:#7a4a12">Insects</span></div>
+<div class="slides">
 <img src="/img/tree-cricket.jpg" alt="Pale green tree cricket on a feathery stem" loading="lazy" width="1600" height="1068">
+</div>
 <div class="card-body">
 <h3>Tree Cricket</h3>
 <p class="sci">Oecanthus sp.</p>
@@ -74,7 +79,9 @@
 
 <article class="card" data-type="Insects">
 <div class="card-top"><span>No. 003</span><span class="type" style="background:#7a4a12">Insects</span></div>
+<div class="slides">
 <img src="/img/white-tiger-moth.jpg" alt="Fuzzy white moth with black dots resting on a dry stem" loading="lazy" width="1600" height="1068">
+</div>
 <div class="card-body">
 <h3>White Tiger Moth</h3>
 <p class="sci">Spilosoma sp. (ID tentative)</p>
@@ -85,7 +92,9 @@
 
 <article class="card" data-type="Plants">
 <div class="card-top"><span>No. 004</span><span class="type" style="background:#2f5d34">Plants</span></div>
+<div class="slides">
 <img src="/img/heath-aster.jpg" alt="Small white aster flower with a pink center" loading="lazy" width="1600" height="1068">
+</div>
 <div class="card-body">
 <h3>Heath Aster</h3>
 <p class="sci">Symphyotrichum ericoides (likely)</p>
@@ -96,7 +105,9 @@
 
 <article class="card" data-type="Animals">
 <div class="card-top"><span>No. 005</span><span class="type" style="background:#8a1c1c">Animals</span></div>
+<div class="slides">
 <img src="/img/garter-snake.jpg" alt="Striped garter snake moving through dry leaves and twigs" loading="lazy" width="1200" height="1600">
+</div>
 <div class="card-body">
 <h3>Eastern Garter Snake</h3>
 <p class="sci">Thamnophis sirtalis</p>
@@ -107,7 +118,10 @@
 
 <article class="card" data-type="Spiders">
 <div class="card-top"><span>No. 006</span><span class="type" style="background:#3a3a3a">Spiders</span></div>
+<div class="slides">
+<img src="/img/joro-spider-2.jpg" alt="Joro spider hanging head-down in its web, its yellow and blue-gray striped body against blurry trees" loading="lazy" width="1200" height="1600">
 <img src="/img/joro-spider.jpg" alt="Joro spider with yellow-banded legs hanging in its web against a blue sky" loading="lazy" width="1600" height="1067">
+</div>
 <div class="card-body">
 <h3>Joro Spider</h3>
 <p class="sci">Trichonephila clavata</p>
@@ -118,7 +132,9 @@
 
 <article class="card" data-type="Fungi">
 <div class="card-top"><span>No. 007</span><span class="type" style="background:#5b2a86">Fungi</span></div>
+<div class="slides">
 <img src="/img/pear-shaped-puffball.jpg" alt="Cluster of small tan puffballs on a rotting log among fallen leaves" loading="lazy" width="1600" height="1067">
+</div>
 <div class="card-body">
 <h3>Pear-Shaped Puffball</h3>
 <p class="sci">Apioperdon pyriforme (likely)</p>
@@ -153,7 +169,7 @@
 
 <footer class="site-foot">
 <p>© 2026 JPPopham.com · <a href="/">Home</a></p>
-<p>Last updated December 6, 2026</p>
+<p>Last updated December 7, 2026</p>
 </footer>
 
 </div></div>
@@ -163,6 +179,29 @@
   var cards = document.querySelectorAll('.card');
   var empty = document.getElementById('empty');
   document.getElementById('logged').textContent = ('000' + cards.length).slice(-3);
+  document.querySelectorAll('.slides').forEach(function (box) {
+    var pics = box.querySelectorAll('img'), at = 0;
+    if (pics.length < 2) return;
+    var count = document.createElement('span');
+    count.className = 'slide-count';
+    function show(n) {
+      at = (n + pics.length) % pics.length;
+      pics.forEach(function (p, k) { p.hidden = k !== at; });
+      count.textContent = (at + 1) + '/' + pics.length;
+    }
+    [['prev', '\u25C4', 'Previous photo', -1], ['next', '\u25BA', 'Next photo', 1]].forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'slide-btn ' + b[0];
+      btn.textContent = b[1];
+      btn.setAttribute('aria-label', b[2]);
+      btn.addEventListener('click', function () { show(at + b[3]); });
+      box.appendChild(btn);
+    });
+    box.appendChild(count);
+    box.classList.add('live');
+    show(0);
+  });
   btns.forEach(function (b) {
     b.addEventListener('click', function () {
       var f = b.getAttribute('data-filter'), shown = 0;

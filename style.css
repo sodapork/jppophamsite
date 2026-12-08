@@ -79,6 +79,16 @@ table.ledger { width: 100%; min-width: 520px; border-collapse: collapse; font-fa
 .card-top { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: var(--ink); color: #f3e6b8; font-family: "Courier New", monospace; font-size: 14px; font-weight: bold; }
 .type { padding: 2px 8px; font-size: 11px; color: #fff; border: 1px solid #f3e6b8; }
 .card img { display: block; height: 190px; width: calc(100% - 20px); margin: 10px; object-fit: cover; border: 2px inset var(--line); }
+/* photo slides: more than one <img> in a .slides box gets arrows */
+.slides { position: relative; margin: 10px; }
+.slides img { width: 100%; margin: 0; }
+.slides img[hidden], .slides:not(.live) img + img { display: none; }
+.slide-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 32px; height: 44px; padding: 0; background: #e4e0d8; border: 2px outset #f4f2ee; color: #1b1b1b; font-family: Verdana, sans-serif; font-size: 13px; font-weight: bold; cursor: pointer; }
+.slide-btn:hover { background: #ece8e0; }
+.slide-btn:active { border-style: inset; }
+.slide-btn.prev { left: 6px; }
+.slide-btn.next { right: 6px; }
+.slide-count { position: absolute; right: 6px; bottom: 6px; padding: 1px 6px; background: var(--ink); color: #f3e6b8; border: 1px solid #f3e6b8; font-family: "Courier New", monospace; font-size: 12px; font-weight: bold; }
 .card-body { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card h3 { margin: 0; font-size: 21px; line-height: 1.2; }
 .sci { margin: 0; font-size: 15px; font-style: italic; color: #4a3b2a; }
